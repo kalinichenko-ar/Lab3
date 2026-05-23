@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Страница</title>
+    <style>
+        .clicker {
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            display: inline-block;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        p {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="clicker">
+        <h2>Кликер</h2>
+        <p>Счетчик: <span id="counter">0</span></p>
+        <p>Среднее кликов/сек: <span id="avgSpeed">0</span></p>
+        <button id="clickBtn">Кликни меня</button>
+    </div>
+
+    <script>
+        let clickCount = localStorage.getItem("clickCount");
+        if (clickCount === null) {
+            clickCount = 0;
+        } else {
+            clickCount = Number(clickCount);
+        }
+        document.getElementById("counter").textContent = clickCount;
+
+        let clicks = [];
+
+        function updateAvgSpeed() {
+            let now = Date.now();
+            let oneSecondAgo = now - 1000;
+            clicks = clicks.filter(function(time) {
+                return time > oneSecondAgo;
+            });
+            document.getElementById("avgSpeed").textContent = clicks.length;
+        }
+
+        document.getElementById("clickBtn").onclick = function() {
+            clickCount++;
+            clicks.push(Date.now());
+            localStorage.setItem("clickCount", clickCount);
+            document.getElementById("counter").textContent = clickCount;
+            updateAvgSpeed();
+        };
+
+        setInterval(updateAvgSpeed, 100);
+    </script>
+</body>
+</html>

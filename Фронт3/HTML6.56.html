@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Страница</title>
+    <style>
+        .calculator {
+            display: grid;
+            grid-template-columns: repeat(4, 60px);
+            gap: 10px;
+            margin: 20px;
+        }
+        .calculator button {
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .result {
+            grid-column: span 4;
+            padding: 15px;
+            font-size: 24px;
+            text-align: right;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="result" id="calcResult">0</div>
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('/')">/</button>
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('*')">*</button>
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="append('-')">-</button>
+        <button onclick="append('0')">0</button>
+        <button onclick="append('(')">(</button>
+        <button onclick="append(')')">)</button>
+        <button onclick="append('+')">+</button>
+        <button onclick="clearAll()">C</button>
+        <button onclick="calculate()">=</button>
+    </div>
+
+    <script>
+        let currentInput = "";
+        let calcDisplay = document.getElementById("calcResult");
+
+        function append(value) {
+            currentInput += value;
+            calcDisplay.textContent = currentInput;
+        }
+
+        function clearAll() {
+            currentInput = "";
+            calcDisplay.textContent = "0";
+        }
+
+        function calculate() {
+            try {
+                let result = evaluateExpression(currentInput);
+                calcDisplay.textContent = result;
+                currentInput = String(result);
+            } catch(e) {
+                calcDisplay.textContent = "Ошибка";
+                currentInput = "";
+            }
+        }
+
+        function evaluateExpression(expr) {
+            let output = [];
+            let operators = [];
+            
+            let precedence = {
+                '+': 1,
+                '-': 1,
+                '*': 2,
+                '/': 2
+            };
+            
+            let i = 0;
+            while (i < expr.length) {
+                let ch = expr[i];
+                
+                if (ch >= '0' && ch <= '9') {
+                    let num = "";
+                    while (i < expr.length && (expr[i] >= '0' && expr[i] <= '9' || expr[i] === '.')) {
+                        num += expr[i];
+                        i++;
+                    }
+                    output.push(parseFloat(num));
+                    continue;
+                }
+                
+                if (ch === '(') {
+                    operators.push(ch);
+                } else if (ch === ')') {
+                    while (operators.length > 0 && operators[operators.length - 1] !== '(') {
+                        output.push(operators.pop());
+                    }
+                    operators.pop();
+                } else if (ch === '+' || ch === '-' || ch === '*' || ch === '/') {
+                    while (operators.length > 0 && operators[operators.length - 1] !== '(' &&
+                           precedence[operators[operators.length - 1]] >= precedence[ch]) {
+                        output.push(operators.pop());
+                    }
+                    operators.push(ch);
+                }
+                i++;
+            }
+            
+            while (operators.length > 0) {
+                output.push(operators.pop());
+            }
+            
+            let stack = [];
+            for (let i = 0; i < output.length; i++) {
+                let token = output[i];
+                if (typeof token === 'number') {
+                    stack.push(token);
+                } else {
+                    let b = stack.pop();
+                    let a = stack.pop();
+                    let result;
+                    switch(token) {
+                        case '+': result = a + b; break;
+                        case '-': result = a - b; break;
+                        case '*': result = a * b; break;
+                        case '/': result = a / b; break;
+                        default: throw new Error("Unknown operator");
+                    }
+                    stack.push(result);
+                }
+            }
+            return stack[0];
+        }
+    </script>
+</body>
+</html>

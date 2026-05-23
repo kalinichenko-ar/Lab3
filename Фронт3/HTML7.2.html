@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Определение устройства</title>
+    <style>
+        .device {
+            font-size: 24px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .desktop, .tablet, .mobile {
+            display: none;
+        }
+        
+        @media (min-width: 1024px) {
+            .desktop { display: block; }
+        }
+        
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .tablet { display: block; }
+        }
+        
+        @media (max-width: 767px) {
+            .mobile { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <div class="device">
+        <div class="desktop">Desktop</div>
+        <div class="tablet">Tablet</div>
+        <div class="mobile">Mobile</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<title>Страница</title>
+<style>
+:root{
+--bg:#efefef;
+--panel:#e6e6e6;
+--accent:#555;
+--link:#4b66a8;
+--maxw:900px;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family: Arial, Helvetica, sans-serif;
+background: #fff;
+color:var(--accent);
+display:flex;
+justify-content:center;
+padding:20px 10px;
+}
+.container{
+width:100%;
+max-width:var(--maxw);
+}
+
+/* Header / logo */
+header{
+text-align:center;
+margin-bottom:14px;
+}
+.logo{
+font-weight:700;
+font-size:28px;
+margin:12px 0;
+}
+
+/* Navigation */
+nav{
+background:var(--panel);
+padding:8px 0;
+display:flex;
+justify-content:center;
+margin-bottom:14px;
+}
+nav ul{
+list-style:none;
+margin:0;
+padding:0;
+display:flex;
+gap:18px;
+}
+nav a{
+text-decoration:none;
+color:var(--link);
+font-size:14px;
+}
+
+/* Main large characteristic block */
+.hero{
+background:var(--panel);
+padding:28px;
+text-align:center;
+margin-bottom:18px;
+min-height:90px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* Three columns row */
+.three{
+display:grid;
+grid-template-columns: repeat(3, 1fr);
+gap:18px;
+margin-bottom:18px;
+}
+.card{
+background:var(--panel);
+padding:24px 12px;
+text-align:center;
+min-height:90px;
+}
+
+/* Footer / copyright */
+footer{
+background:var(--panel);
+text-align:center;
+padding:12px 0;
+font-size:13px;
+color:var(--accent);
+}
+
+/* Responsive: stack columns on small screens */
+@media (max-width:700px){
+.three{
+grid-template-columns:1fr;
+}
+nav ul{
+gap:12px;
+flex-wrap:wrap;
+}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">Логотип</div>
+</header>
+
+<nav aria-label="Главное меню">
+<ul>
+<li><a href="#">Домой</a></li>
+<li><a href="#">Товары</a></li>
+<li><a href="#">Услуги</a></li>
+<li><a href="#">О нас</a></li>
+<li><a href="#">Контакты</a></li>
+</ul>
+</nav>
+
+<main>
+<section class="hero">Характеристика</section>
+
+<section class="three">
+<div class="card">Колонка 1</div>
+<div class="card">Колонка 2</div>
+<div class="card">Колонка 3</div>
+</section>
+</main>
+
+<footer>© MEPHI 2023</footer>
+</div>
+</body>
+</html>

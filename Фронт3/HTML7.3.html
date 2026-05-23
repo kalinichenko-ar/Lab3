@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Страница</title>
+    <style>
+        .menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #333;
+            overflow: hidden;
+            z-index: 100;
+        }
+        .menu a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+        }
+        .menu a:hover {
+            background: #555;
+        }
+        .content {
+            margin-top: 60px;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu">
+        <a href="#">Главная</a>
+        <a href="#">Каталог</a>
+        <a href="#">Контакты</a>
+        <a href="#">О нас</a>
+    </div>
+    <div class="content">
+        <p>Текст страницы. При прокрутке меню остается на месте.</p>
+        <p>Прокрутите страницу вниз, чтобы увидеть эффект.</p>
+        <div style="height: 1500px;"></div>
+    </div>
+</body>
+</html>

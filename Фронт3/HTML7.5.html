@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Страница</title>
+    <style>
+        .circle {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            background-color: blue;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <div class="circle" id="circle"></div>
+
+    <script>
+        let circle = document.getElementById("circle");
+
+        document.addEventListener("mousemove", function(event) {
+            circle.style.left = (event.clientX - 30) + "px";
+            circle.style.top = (event.clientY - 30) + "px";
+        });
+    </script>
+</body>
+</html>

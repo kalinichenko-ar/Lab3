@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Страница</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            text-align: left;
+        }
+        td, th {
+            border: 1px solid black;
+            padding: 5px 10px;
+            font-weight: normal;
+        }
+        .old-price {
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body>
+    <h1>Добро пожаловать!</h1>
+    <p><i>Приветствуем</i> <u>вас</u> <b> в нашем</b> <a href="https://example.com/">магазине</a>!</p>
+    <h1>Теорема Пифагора</h1>
+    <p>c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup></p>
+    <table>
+        <tr>
+            <th colspan="2">Информация</th>
+        </tr>
+        <tr>
+            <td>Старая цена: <span class="old-price">1000</span> &#8381;</td>
+            <td>Новая цена: 500 &#8381;</td>
+        </tr>
+    </table>
+
+    <script>
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+    </script>
+</body>
+</html>
